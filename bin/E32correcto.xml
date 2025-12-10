@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<RFCE xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Encabezado xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <Version>1.0</Version>
+    <IdDoc>
+      <TipoeCF>32</TipoeCF>
+      <eNCF>E320000006175</eNCF>
+      <TipoIngresos>01</TipoIngresos>
+      <TipoPago>1</TipoPago>
+      <TablaFormasPago>
+        <FormaDePago>
+          <FormaPago>1</FormaPago>
+          <MontoPago>3350.55</MontoPago>
+        </FormaDePago>
+      </TablaFormasPago>
+    </IdDoc>
+    <Emisor>
+      <RNCEmisor>101521262</RNCEmisor>
+      <RazonSocialEmisor>MARMOTECH S A</RazonSocialEmisor>
+      <FechaEmision>20-08-2025</FechaEmision>
+    </Emisor>
+    <Comprador>
+      <RNCComprador>00111314472</RNCComprador>
+      <RazonSocialComprador>MARIA FERNANDA TAVAREZ</RazonSocialComprador>
+    </Comprador>
+    <Totales>
+      <MontoGravadoTotal>2839.45</MontoGravadoTotal>
+      <MontoGravadoI1>2839.45</MontoGravadoI1>
+      <MontoExento>0</MontoExento>
+      <TotalITBIS>511.10</TotalITBIS>
+      <TotalITBIS1>511.10</TotalITBIS1>
+      <MontoTotal>3350.55</MontoTotal>
+    </Totales>
+    <CodigoSeguridadeCF>el8ovx</CodigoSeguridadeCF>
+  </Encabezado>
+</RFCE>

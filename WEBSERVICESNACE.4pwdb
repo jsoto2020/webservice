@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WorkspaceDatabase fileContentsEncoding="fglutf8" version="3.0">
+<File n="src/funcionesHelpers.4gl" s="2" ts="20251004175822839">
+<Fct c="10" el="355" l="271" n="rfce_build_xml(tpoencf SMALLINT,encf STRING,tipoIngresos SMALLINT,tipoPago SMALLINT,rncEmisor STRING,razonEmisor STRING,fechaEmision STRING,rncComprador STRING,razonComprador STRING,montoGravadoTotal DECIMAL(16,2),montoGravadoI1 DECIMAL(16,2),montoGravadoI3 DECIMAL(16,2),montoExento DECIMAL(16,2),totalITBIS DECIMAL(16,2),totalITBIS1 DECIMAL(16,2),totalITBIS3 DECIMAL(16,2),montoTotal DECIMAL(16,2),codigoSeguridad STRING,formaPago STRING,montoPago DECIMAL(16,2))" t="F" v="pub"/>
+<Fct c="10" el="269" l="249" n="xml_escape(p STRING)" t="F" v="pub"/>
+<Fct c="10" el="248" l="241" n="to2(d DECIMAL(16,2))" t="F" v="pub"/>
+<Fct c="10" el="240" l="233" n="rfce_aplica(tipoecf SMALLINT,montoTotal DECIMAL(16,2))" t="F" v="pub">
+<Call c="37" l="234" n="rfce_umbral" t="F"/>
+</Fct>
+<Fct c="10" el="232" l="225" n="rfce_umbral()" t="F" v="pub"/>
+<Fct c="10" el="224" l="210" n="extract_bearer(auth STRING)" t="F" v="pub"/>
+<Fct c="10" el="208" l="194" n="ensure_xml_ext(p STRING)" t="F" v="pub"/>
+<Fct c="10" el="191" l="180" n="join_path(dir STRING,name STRING)" t="F" v="pub"/>
+<Fct c="10" el="178" l="175" n="handle_public_info(req1 com.HttpServiceRequest)" t="F" v="pub">
+<Call c="8" l="177" n="send_html" t="F"/>
+<Call c="23" l="177" n="docs_public_html" t="F"/>
+</Fct>
+<Fct c="10" el="174" l="141" n="docs_public_html()" t="F" v="pub"/>
+<Fct c="10" el="139" l="134" n="send_err(req1 com.HttpServiceRequest,status INTEGER,code STRING,msg STRING)" t="F" v="pub">
+<Call c="8" l="138" n="send_json" t="F"/>
+</Fct>
+<Fct c="10" el="132" l="126" n="send_html(req1 com.HttpServiceRequest,body STRING)" t="F" v="pub"/>
+<Fct c="10" el="124" l="117" n="send_json(req1 com.HttpServiceRequest,status INTEGER,body STRING)" t="F" v="pub"/>
+<Fct c="10" el="115" l="91" n="want_html()" t="F" v="pub"/>
+<Fct c="10" el="88" l="83" n="send_json_error(req1 com.HttpServiceRequest,status INTEGER,code STRING,message STRING)" t="F" v="pub">
+<Call c="8" l="87" n="send_json" t="F"/>
+</Fct>
+<Fct c="10" el="81" l="77" n="send_json_ok(req1 com.HttpServiceRequest,payload STRING)" t="F" v="pub">
+<Call c="8" l="80" n="send_json" t="F"/>
+</Fct>
+<Fct c="10" el="76" l="52" n="handle_post_ecf(req1 com.HttpServiceRequest,url STRING)" t="F" v="pub">
+<Call c="15" l="57" n="getHeaderByName" t="F"/>
+<Call c="8" l="62" n="validate_token" t="F"/>
+</Fct>
+<Fct c="10" el="50" l="45" n="handle_schema(req1 com.HttpServiceRequest,url STRING)" t="F" v="pub"/>
+<Fct c="10" el="43" l="16" n="handle_info(req1 com.HttpServiceRequest)" t="F" v="pub">
+<Call c="15" l="19" n="getHeaderByName" t="F"/>
+<Call c="8" l="36" n="extract_bearer" t="F"/>
+<Call c="8" l="38" n="validate_token" t="F"/>
+<Call c="15" l="42" n="docs_json" t="F"/>
+</Fct>
+<Fct c="10" el="14" l="5" n="docs_json(rnc STRING)" t="F" v="pub"/>
+</File>
+<File n="../PUNTOVENTAS/PUNTOVENTAS/tests/enviafile.4gl" s="2" ts="20251008092601687">
+<Fct c="10" el="546" l="506" n="consultaResultado(ctoken STRING,data STRING)" t="F" v="pub"/>
+<Fct c="10" el="505" l="438" n="urls()" t="F" v="pub"/>
+<Fct c="10" el="437" l="408" n="buscatoken()" t="F" v="pub"/>
+<Fct c="10" el="406" l="360" n="gettoken()" t="F" v="pub"/>
+<Fct c="10" el="358" l="303" n="enviafiles(btoken STRING,archivo STRING)" t="F" v="pub">
+<Call c="13" l="352" n="consultaResultado" t="F"/>
+</Fct>
+<Fct c="10" el="302" l="262" n="validasemilla()" t="F" v="pub"/>
+<Fct c="10" el="260" l="175" n="firmasemilla()" t="F" v="pub"/>
+<Fct c="10" el="174" l="89" n="firmadocumento(fileafirmar STRING)" t="F" v="pub"/>
+<Fct c="10" el="88" l="19" n="procesoEncf(fileporfirmar STRING,ambiente STRING,tiporecepcion STRING,xoperacion STRING,krespuesta STRING)" t="F" v="pub">
+<Call c="12" l="32" n="urls" t="F"/>
+<Call c="12" l="34" n="buscatoken" t="F"/>
+<Call c="14" l="53" n="firmasemilla" t="F"/>
+<Call c="13" l="59" n="validasemilla" t="F"/>
+<Call c="14" l="70" n="gettoken" t="F"/>
+<Call c="8" l="81" n="enviafiles" t="F"/>
+<Call c="12" l="84" n="consultaResultado" t="F"/>
+</Fct>
+<Fct c="1" el="18" l="10" n="main()" t="F" v="pub">
+<Call c="7" l="15" n="procesoEncf" t="F"/>
+</Fct>
+</File>
+<File n="src/procesoEncf.4gl" s="2" ts="20251117092135122">
+<Fct c="10" el="1153" l="1096" n="parse_dgii_response(raw STRING)" t="F" v="pub"/>
+<Fct c="10" el="1094" l="904" n="getdatos(envfile STRING)" t="F" v="pub"/>
+<Fct c="10" el="902" l="877" n="obtenerStatus(ctoken STRING)" t="F" v="pub"/>
+<Fct c="10" el="876" l="807" n="urls(xambiente STRING,ptipoRecepcion STRING)" t="F" v="pub"/>
+<Fct c="10" el="806" l="770" n="buscatoken()" t="F" v="pub"/>
+<Fct c="10" el="768" l="705" n="gethash(envfile STRING)" t="F" v="pub"/>
+<Fct c="10" el="701" l="655" n="gettoken()" t="F" v="pub"/>
+<Fct c="10" el="654" l="597" n="consultaResultado(ctoken STRING,data STRING)" t="F" v="pub"/>
+<Fct c="10" el="595" l="431" n="enviafiles(btoken STRING,archivo STRING)" t="F" v="pub">
+<Call c="17" l="485" n="parse_dgii_response" t="F"/>
+<Call c="28" l="515" n="consultaResultado" t="F"/>
+<Call c="24" l="564" n="consultaResultado" t="F"/>
+</Fct>
+<Fct c="10" el="430" l="390" n="validasemilla()" t="F" v="pub"/>
+<Fct c="10" el="388" l="302" n="firmasemilla()" t="F" v="pub"/>
+<Fct c="10" el="301" l="200" n="firmadocumento(fileafirmar STRING,tipoEcf VARCHAR(2))" t="F" v="pub"/>
+<Fct c="10" el="199" l="55" n="procesoEncf(fileporfirmar STRING,ambiente STRING,tiporecepcion STRING,xsucid INTEGER,xbodega INTEGER,xoperacion CHAR(30),krespuesta STRING,tipoEncf STRING)" t="F" v="pub">
+<Call c="12" l="82" n="urls" t="F"/>
+<Call c="15" l="89" n="buscatoken" t="F"/>
+<Call c="18" l="117" n="firmasemilla" t="F"/>
+<Call c="17" l="127" n="validasemilla" t="F"/>
+<Call c="18" l="151" n="gettoken" t="F"/>
+<Call c="8" l="172" n="firmadocumento" t="F"/>
+<Call c="9" l="183" n="enviafiles" t="F"/>
+<Call c="10" l="184" n="gethash" t="F"/>
+<Call c="14" l="190" n="consultaResultado" t="F"/>
+<Call c="14" l="194" n="obtenerStatus" t="F"/>
+</Fct>
+</File>
+<File n="funcionesncf/validae-ncf.4gl" s="2" ts="20251114222613492">
+<Fct c="10" el="65" l="23" n="valida(rnc_path STRING,xml_text STRING)" t="F" v="pub"/>
+</File>
+<File n="src/apruebacomercial.4gl" s="2" ts="20250915195859686">
+<Fct c="10" el="31" l="5" n="aprobacion(req com.HttpServiceRequest)" t="F" v="pub"/>
+</File>
+<File n="src/ecfrecibir.4gl" s="2" ts="20251117113158016">
+<Fct c="10" el="457" l="444" n="buscaAmbiente(rncEmpresa VARCHAR(50))" t="F" v="pub"/>
+<Fct c="10" el="443" l="357" n="qrcode(rncComprador STRING,rncEmisor STRING,pcodigodgii CHAR(13),xfecha DATE,montoTotal DECIMAL(16,2),chfechafirmadigital STRING,rhash STRING,tipoencf VARCHAR(2))" t="F" v="pub"/>
+<Fct c="10" el="356" l="342" n="persist_dgii_response(trackid STRING,http_status INTEGER,dgii_json STRING)" t="F" v="pub"/>
+<Fct c="10" el="341" l="307" n="persist_xml_from_file(xml_path STRING,trackid STRING,hash_orig STRING,rdgii STRING,restado STRING)" t="F" v="pub"/>
+<Fct c="17" el="305" l="254" n="add_fecha_hora_firma_str(p_xml STRING,p_filexml STRING)" t="F" v="pub"/>
+<Fct c="10" el="253" l="8" n="recepcion(req com.HttpServiceRequest,url STRING)" t="F" v="pub">
+<Call c="15" l="55" n="getxmldata" t="F"/>
+<Call c="15" l="90" n="add_fecha_hora_firma_str" t="F"/>
+<Call c="16" l="99" n="buscaAmbiente" t="F"/>
+<Call c="24" l="114" n="procesoEncf" t="F"/>
+<Call c="26" l="123" n="persist_xml_from_file" t="F"/>
+<Call c="26" l="126" n="getxmldata" t="F"/>
+<Call c="26" l="133" n="qrcode" t="F"/>
+<Call c="24" l="170" n="firmadocumento" t="F"/>
+<Call c="24" l="172" n="getxmldata" t="F"/>
+<Call c="25" l="199" n="rfce_build_xml" t="F"/>
+<Call c="24" l="211" n="procesoEncf" t="F"/>
+<Call c="26" l="223" n="persist_xml_from_file" t="F"/>
+<Call c="26" l="225" n="qrcode" t="F"/>
+</Fct>
+</File>
+<File n="src/generacuse_nace.4gl" s="2" ts="20250915195900267">
+<Fct c="10" el="59" l="6" n="formaracuse(rnc_c STRING,rnc_e STRING,e_ncf STRING)" t="F" v="pub"/>
+</File>
+<File n="src/getxmldata_nace.4gl" s="2" ts="20250915195859750">
+<Fct c="10" el="138" l="2" n="getxmldata(filexml STRING)" t="F" v="pub"/>
+</File>
+<File n="src/lowapiserver_nace.4gl" s="2" ts="20250915195859552">
+<Fct c="10" el="277" l="274" n="setError(s STRING)" t="F" v="pub"/>
+<Fct c="10" el="273" l="263" n="parseUrl(url STRING)" t="F" v="pub"/>
+<Fct c="10" el="262" l="239" n="getHeaderByName(areq com.HttpServiceRequest,hname STRING)" t="F" v="pub"/>
+<Fct c="10" el="238" l="198" n="getReqInfo(req com.HttpServiceRequest)" t="F" v="pub">
+<Call c="27" l="206" n="getHeaderByName" t="F"/>
+<Call c="29" l="212" n="getHeaderByName" t="F"/>
+<Call c="14" l="222" n="parseUrl" t="F"/>
+</Fct>
+<Fct c="1" el="197" l="29" n="main()" t="F" v="pub">
+<Call c="16" l="60" n="getReqInfo" t="F"/>
+<Call c="34" l="77" n="docs_public_html" t="F"/>
+<Call c="34" l="78" n="send_html" t="F"/>
+<Call c="34" l="83" n="send_json_error" t="F"/>
+<Call c="34" l="92" n="send_html" t="F"/>
+<Call c="30" l="96" n="send_json_error" t="F"/>
+<Call c="35" l="102" n="handle_info" t="F"/>
+<Call c="38" l="105" n="send_json_error" t="F"/>
+<Call c="34" l="108" n="recepcion" t="F"/>
+<Call c="34" l="110" n="send_json_ok" t="F"/>
+<Call c="35" l="120" n="issue_token" t="F"/>
+<Call c="38" l="125" n="send_json_error" t="F"/>
+<Call c="35" l="129" n="send_json_ok" t="F"/>
+<Call c="35" l="134" n="send_json_error" t="F"/>
+<Call c="29" l="173" n="send_json_error" t="F"/>
+</Fct>
+</File>
+<File n="src/rnc.4gl" s="2" ts="20250915195859829">
+<Fct c="10" el="75" l="3" n="rnc(xrnc STRING)" t="F" v="pub"/>
+</File>
+<File n="src/testxmldata_nace.4gl" s="2" ts="20250915195859622">
+<Fct c="10" el="43" l="5" n="testxmldata(req com.HttpServiceRequest,url STRING)" t="F" v="pub"/>
+</File>
+<File n="src/verificar_xml.4gl" s="2" ts="20250915195900344">
+<Fct c="10" el="35" l="5" n="verificar_xml(cmd1 STRING)" t="F" v="pub"/>
+</File>
+<File n="resources/ecf_types.inc" s="1" ts="20250915195859352"/>
+<File n="resources/manejoToken.4gl" s="2" ts="20250915195900131">
+<Fct c="10" el="67" l="30" n="validate_token(token STRING)" t="F" v="pub"/>
+<Fct c="10" el="26" l="4" n="issue_token(client_id STRING,ttl_minutes INTEGER,scope STRING)" t="F" v="pub">
+<Call c="11" l="21" n="validate_token" t="F"/>
+</Fct>
+</File>
+<File n="src/getxmldata_nace_1.4gl" s="2" ts="20250915195859908">
+<Fct c="10" el="65" l="2" n="getxmldata(filexml STRING)" t="F" v="pub"/>
+</File>
+<File n="funcionesncf/testxmlreader.4gl" s="2" ts="20250915195900194">
+<Fct c="10" el="69" l="5" n="getxmldata()" t="F" v="pub"/>
+<Fct c="1" el="4" l="1" n="main()" t="F" v="pub">
+<Call c="7" l="3" n="getxmldata" t="F"/>
+</Fct>
+</File>
+</WorkspaceDatabase>

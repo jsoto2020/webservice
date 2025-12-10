@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RFCE xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Encabezado xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <Version>1.0</Version>
+    <IdDoc>
+      <TipoeCF>32</TipoeCF>
+      <eNCF>E320000000002</eNCF>
+      <TipoIngresos>1</TipoIngresos>
+      <TipoPago>1</TipoPago>
+      <TablaFormasPago>
+         <FormaDePago>
+            <FormaPago>1</FormaPago>
+              <MontoPago>2312.80</MontoPago>
+            </FormaDePago>
+          </TablaFormasPago>
+    </IdDoc>
+    <Emisor>
+      <RNCEmisor>130282722</RNCEmisor>
+      <RazonSocialEmisor>LEO MUEBLES SRL</RazonSocialEmisor>
+      <FechaEmision>12-09-2025</FechaEmision>
+    </Emisor>
+    <Comprador>
+      <RNCComprador>130282722</RNCComprador>
+      <RazonSocialComprador>NACE SERVICIOS MULTIPLES</RazonSocialComprador>
+    </Comprador>
+    <Totales>
+      <MontoGravadoTotal>1960.00</MontoGravadoTotal>
+      <MontoGravadoI1>1960.00</MontoGravadoI1>
+      <MontoGravadoI3>00.00</MontoGravadoI3>
+      <MontoExento>352.80</MontoExento>
+      <TotalITBIS>352.80</TotalITBIS>
+      <TotalITBIS1>00.00</TotalITBIS1>
+      <MontoTotal>2312.80</MontoTotal>
+    </Totales>
+      <CodigoSeguridadeCF>fJfNza</CodigoSeguridadeCF>
+  </Encabezado>
+</RFCE>
+Program stopped at 'ecfrecibir.4gl', line number 187.
+FORMS statement error number -15644.
+Malformed URL.

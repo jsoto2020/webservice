@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ECF xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Encabezado>
+    <Version>1.0</Version>
+    <IdDoc>
+      <TipoeCF>31</TipoeCF>
+      <eNCF>E310000000002</eNCF>
+      <FechaVencimientoSecuencia>31-12-2025</FechaVencimientoSecuencia>
+      <IndicadorMontoGravado>0</IndicadorMontoGravado>
+      <TipoIngresos>01</TipoIngresos>
+      <TipoPago>1</TipoPago>
+      <TablaFormasPago>
+        <FormaDePago>
+          <FormaPago>1</FormaPago>
+          <MontoPago>1981.24</MontoPago>
+        </FormaDePago>
+      </TablaFormasPago>
+      <TipoCuentaPago>OT</TipoCuentaPago>
+    </IdDoc>
+    <Emisor>
+      <RNCEmisor>130282722</RNCEmisor>
+      <RazonSocialEmisor>LEO MUEBLES SRL</RazonSocialEmisor>
+      <NombreComercial>LEO MUEBLES SRL</NombreComercial>
+      <DireccionEmisor>ISABEL AGUIAR</DireccionEmisor>
+      <Municipio>210101</Municipio>
+      <Provincia>210000</Provincia>
+      <CorreoEmisor>juan.f.sotoc@gmail,com</CorreoEmisor>
+      <CodigoVendedor>4</CodigoVendedor>
+      <NumeroFacturaInterna>25</NumeroFacturaInterna>
+      <NumeroPedidoInterno>40</NumeroPedidoInterno>
+      <FechaEmision>05-09-2025</FechaEmision>
+    </Emisor>
+    <Comprador>
+      <RNCComprador>132321839</RNCComprador>
+      <RazonSocialComprador>BINAX DOMINICANA SRL</RazonSocialComprador>
+      <CorreoComprador>jsoto@marmotech.com.do</CorreoComprador>
+      <DireccionComprador>Al lado mio</DireccionComprador>
+      <MunicipioComprador>010100</MunicipioComprador>
+      <ProvinciaComprador>010000</ProvinciaComprador>
+    </Comprador>
+    <Totales>
+      <MontoGravadoTotal>1679.02</MontoGravadoTotal>
+      <MontoGravadoI1>1679.02</MontoGravadoI1>
+      <MontoGravadoI3>0</MontoGravadoI3>
+      <ITBIS1>18</ITBIS1>
+      <ITBIS3>0</ITBIS3>
+      <TotalITBIS>302.22</TotalITBIS>
+      <TotalITBIS1>302.22</TotalITBIS1>
+      <TotalITBIS3>0</TotalITBIS3>
+      <MontoTotal>1981.24</MontoTotal>
+    </Totales>
+  </Encabezado>
+  <DetallesItems>
+    <Item>
+      <NumeroLinea>1</NumeroLinea>
+      <IndicadorFacturacion>1</IndicadorFacturacion>
+      <NombreItem>ACCESORIOS BAÑO SOHO GARDENIA PORTAPAPEL C/BASE B</NombreItem>
+      <IndicadorBienoServicio>2</IndicadorBienoServicio>
+      <CantidadItem>01.00</CantidadItem>
+      <PrecioUnitarioItem>1679.02</PrecioUnitarioItem>
+      <MontoItem>1679.02</MontoItem>
+    </Item>
+  </DetallesItems>
+</ECF>

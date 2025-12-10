@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ECF xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Encabezado>
+    <Version>1.0</Version>
+    <IdDoc>
+      <TipoeCF>31</TipoeCF>
+      <eNCF>E310000000101</eNCF>
+      <FechaVencimientoSecuencia>15-09-2025</FechaVencimientoSecuencia>
+      <IndicadorMontoGravado>0</IndicadorMontoGravado>
+      <TipoIngresos>01</TipoIngresos>
+      <TipoPago>1</TipoPago>
+      <TablaFormasPago>
+        <FormaDePago>
+          <FormaPago>1</FormaPago>
+          <MontoPago>57207.85</MontoPago>
+        </FormaDePago>
+      </TablaFormasPago>
+      <TipoCuentaPago>OT</TipoCuentaPago>
+    </IdDoc>
+    <Emisor>
+      <RNCEmisor>130337391</RNCEmisor>
+      <RazonSocialEmisor>NACE SERVICIOS MULTIPLES, SRL</RazonSocialEmisor>
+      <NombreComercial>NACE SERVICIOS MULTIPLES, SRL</NombreComercial>
+      <DireccionEmisor>CALLE PRIMERA RES SOL CRECIENTE NO 14</DireccionEmisor>
+      <Municipio>210101</Municipio>
+      <Provincia>210000</Provincia>
+      <CorreoEmisor>juan.f.sotoc@gmail.com</CorreoEmisor>
+      <CodigoVendedor>4573</CodigoVendedor>
+      <NumeroFacturaInterna>197489</NumeroFacturaInterna>
+      <NumeroPedidoInterno>236339</NumeroPedidoInterno>
+      <FechaEmision>15-08-2025</FechaEmision>
+    </Emisor>
+    <Comprador>
+      <RNCComprador>132039335</RNCComprador>
+      <RazonSocialComprador>META INTEGRA SRL</RazonSocialComprador>
+      <CorreoComprador>infometaintegra@homs.com.do</CorreoComprador>
+      <DireccionComprador>Km 2.8 Aut. Duarte. Tramo Stgo. La Vega C</DireccionComprador>
+      <MunicipioComprador>250100</MunicipioComprador>
+      <ProvinciaComprador>250000</ProvinciaComprador>
+    </Comprador>
+    <Totales>
+      <MontoGravadoTotal>48481.23</MontoGravadoTotal>
+      <MontoGravadoI1>48481.23</MontoGravadoI1>
+      <MontoGravadoI3>0</MontoGravadoI3>
+      <ITBIS1>18</ITBIS1>
+      <ITBIS3>0</ITBIS3>
+      <TotalITBIS>8726.62</TotalITBIS>
+      <TotalITBIS1>8726.62</TotalITBIS1>
+      <TotalITBIS3>0</TotalITBIS3>
+      <MontoTotal>57207.85</MontoTotal>
+    </Totales>
+  </Encabezado>
+  <DetallesItems>
+    <Item>
+      <NumeroLinea>1</NumeroLinea>
+      <IndicadorFacturacion>1</IndicadorFacturacion>
+      <NombreItem>LOSAS TRAVERTINO ROMANO SELECTO RUSTICO 60X120X2</NombreItem>
+      <IndicadorBienoServicio>2</IndicadorBienoServicio>
+      <CantidadItem>06.48</CantidadItem>
+      <PrecioUnitarioItem>7481.6720</PrecioUnitarioItem>
+      <MontoItem>48481.23</MontoItem>
+    </Item>
+  </DetallesItems>
+  
+</ECF>

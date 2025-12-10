@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ECF xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Encabezado>
+    <Version>1.0</Version>
+    <IdDoc>
+      <TipoeCF>32</TipoeCF>
+      <eNCF>E320000000050</eNCF>
+
+      <FechaVencimientoSecuencia>31-12-2025</FechaVencimientoSecuencia>
+
+
+
+      <IndicadorMontoGravado>0</IndicadorMontoGravado>
+      <TipoIngresos>01</TipoIngresos>
+      <TipoPago>1</TipoPago>
+
+          <TablaFormasPago>
+        <FormaDePago>
+          <FormaPago>1</FormaPago>
+          <MontoPago>7339.60</MontoPago>
+        </FormaDePago>
+      </TablaFormasPago>
+
+
+    </IdDoc>
+    <Emisor>
+      <RNCEmisor>130282722</RNCEmisor>
+      <RazonSocialEmisor>&quot;LEO MUEBLES, SRL&quot;</RazonSocialEmisor>
+      <NombreComercial>&quot;LEO MUEBLES, SRL&quot;</NombreComercial>
+      <DireccionEmisor>&quot;AVE. ISABEL AGUIAR, ZONA IND. HERRERA&quot;</DireccionEmisor>
+      <Municipio>010101</Municipio>
+      <Provincia>010000</Provincia>
+      <CorreoEmisor>leo@gmail.com</CorreoEmisor>
+
+
+
+      <FechaEmision>23-09-2025</FechaEmision>
+    </Emisor>
+    <Comprador>
+      <RNCComprador>101521262</RNCComprador>
+      <RazonSocialComprador>MARMOTECH, SA</RazonSocialComprador>
+      <CorreoComprador>jsoto@marmotech.com.do</CorreoComprador>
+      <DireccionComprador>ROBERTO PASTORIZA</DireccionComprador>
+
+
+    </Comprador>
+    <Totales>
+      <MontoGravadoTotal>6220.00</MontoGravadoTotal>
+      <MontoGravadoI1>6220.00</MontoGravadoI1>
+
+      <ITBIS1>18</ITBIS1>
+
+      <TotalITBIS>1119.60</TotalITBIS>
+      <TotalITBIS1>1119.60</TotalITBIS1>
+
+      <MontoTotal>7339.60</MontoTotal>
+    </Totales>
+
+
+  </Encabezado>
+  <DetallesItems>
+        <Item>
+      <NumeroLinea>1</NumeroLinea>
+      <IndicadorFacturacion>1</IndicadorFacturacion>
+      <NombreItem>MALETA MEDIO USO</NombreItem>
+      <IndicadorBienoServicio>2</IndicadorBienoServicio>
+      <CantidadItem>2.00</CantidadItem>
+      <PrecioUnitarioItem>1960.00</PrecioUnitarioItem>
+      <MontoItem>3820.00</MontoItem>
+    </Item>
+    <Item>
+      <NumeroLinea>2</NumeroLinea>
+      <IndicadorFacturacion>1</IndicadorFacturacion>
+      <NombreItem>BOLSO EN PIEL ARRUGADA</NombreItem>
+      <IndicadorBienoServicio>2</IndicadorBienoServicio>
+      <CantidadItem>1.00</CantidadItem>
+      <PrecioUnitarioItem>2400.00</PrecioUnitarioItem>
+      <MontoItem>2400.00</MontoItem>
+    </Item>
+  </DetallesItems>
+
+</ECF>

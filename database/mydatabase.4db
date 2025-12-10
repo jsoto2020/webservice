@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Schema gstVersion="30a05" id="{b77912c7-1608-4e61-a440-399ab86be759}" version="4.0">
+  <AGSettings version="1.1">
+    <DynamicProperties version="2">
+      <DynamicProperty description="Associated label when generating form" initialValue="" isDefaultInherited="false" isHidden="false" label="Label" name="label" readOnly="false" type="TEXT"/>
+      <DynamicProperty description="Associated widget" editorInfo="contains:ButtonEdit|CheckBox|ComboBox|DateEdit|DateTimeEdit|Edit|FFImage|FFLabel|Field|Phantom|ProgressBar|RadioGroup|Slider|SpinEdit|TextEdit|TimeEdit" initialValue="Edit" isDefaultInherited="false" isHidden="false" label="Widget" name="widget" readOnly="false" type="ENUM"/>
+      <DynamicPropertyGroup collapsed="false" description="Formfied properties" label="Formfield" name="formfieldGroup" properties="label;widget"/>
+    </DynamicProperties>
+    <NodeInfos version="1">
+      <NodeInfo mimeType="db/column" properties="widget;label"/>
+    </NodeInfos>
+  </AGSettings>
+  <ExtractionSettings>
+    <ExtractionOptions casens="LowerCase" cvmeth="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" ignerr="true" systab="false" type="SQLite"/>
+  </ExtractionSettings>
+  <GenerationSettings>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="IBM DB2 (&lt;9.1)"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="IBM DB2 9.1+"/>
+    <GenerationOptions casens="LowerCase" generate="true" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="SQLite"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="PostgreSQL (&lt;8.4)"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="PostgreSQL 8.4+"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="Microsoft SQL Server (&lt;2008)"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="Microsoft SQL Server 2008+"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="Oracle MySQL"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="Oracle 8.x"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="IBM Netezza"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="Oracle 9.x"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="IBM Informix"/>
+    <GenerationOptions casens="LowerCase" generate="false" genidx="true" genpk="1" genuq="1" national="false" nobackup="false" populate="false" version="Oracle 10g+"/>
+  </GenerationSettings>
+  <Table active="true" name="seqreg" status="U" uuid="db/table2">
+    <Column fglLength="30" fglType="201" name="sr_name" notNull="true" order="1" status="U" uuid="db/column2"/>
+    <Column fglLength="4" fglType="2" name="sr_last" notNull="true" order="2" status="U" uuid="db/column4"/>
+    <Index indexColumns="sr_name" indexConstraint="primaryKey" name="pk_seqreg" status="A" uuid="db/index2"/>
+  </Table>
+  <Views ActiveView="View-1" showLabels="true">
+    <View Name="View-1">
+      <Layout>
+        <![CDATA[AAAAAgAAABIAZABiAC8AdABhAGIAbABlADJAdpAAC0gAAUBqIAANEAACP5mZmZmZmZ4B]]>
+      </Layout>
+    </View>
+  </Views>
+</Schema>

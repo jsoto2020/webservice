@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RFCE xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Encabezado xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <Version>1.0</Version>
+    <IdDoc>
+      <TipoeCF>32</TipoeCF>
+      <eNCF>E320000000023</eNCF>
+      <TipoIngresos>01</TipoIngresos>
+      <TipoPago>1</TipoPago>
+      <TablaFormasPago>
+        <FormaDePago>
+          <FormaPago>1</FormaPago>
+          <MontoPago>2312.80</MontoPago>
+        </FormaDePago>
+      </TablaFormasPago>
+    </IdDoc>
+    <Emisor>
+      <RNCEmisor>130337391</RNCEmisor>
+      <RazonSocialEmisor>NACE SERVICIOS MULTIPLES SRL</RazonSocialEmisor>
+      <FechaEmision>12-09-2025</FechaEmision>
+    </Emisor>
+    <Comprador>
+      <RNCComprador>101521262</RNCComprador>
+      <RazonSocialComprador>MARMOTECH, SA</RazonSocialComprador>
+    </Comprador>
+    <Totales>
+      <MontoGravadoTotal>1960.00</MontoGravadoTotal>
+      <MontoGravadoI1>1960.00</MontoGravadoI1>
+      <MontoGravadoI3>00.00</MontoGravadoI3>
+      <MontoExento>00.00</MontoExento>
+      <TotalITBIS>352.80</TotalITBIS>
+      <TotalITBIS1>352.80</TotalITBIS1>
+      <MontoTotal>2312.80</MontoTotal>
+    </Totales>
+    <CodigoSeguridadeCF>bb/f9n</CodigoSeguridadeCF>
+  </Encabezado>
+  <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+    <SignedInfo>
+      <CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
+      <SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+      <Reference URI="">
+        <Transforms>
+          <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+        </Transforms>
+        <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+        <DigestValue>0kcEK4E62+6NLmkaRP0hfVTUwr5bLRMchqg4I6wbLbs=</DigestValue>
+      </Reference>
+    </SignedInfo>
+    <SignatureValue>a39dJnjBrskWg44+efoLDiCh1voaaHDGGeBSilMRWJ/2XOvQ7EkR+FCLe0G7OMnxyIkCmPw9YSJemxJE+6fwX0NsyBjD+TZRnFuG36/AA/zz7SuC+sVSjEcpqwooYliLVLIhHGgNJzyVDSxLPsD6u+RxXBrKpw/higrxrQKJTQD2/27q8MsCgRvotyh1lpW1RbsYdLK0NoiDJ5eDpC+lncQ+HpLKhZQLeOEFB0OuwN3NiDqc4UmU/ZDLGQe+xg2G/3/pqz8Mx+SrTooH09kFr4+S51mE7H1OMIU/mwTuhapAAx5Ecv1wJSHSLxnmjeE6ubVyjLCSzQK8DR5uUugu3w==</SignatureValue>
+    <KeyInfo>
+      <X509Data>
+        <X509Certificate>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</X509Certificate>
+      </X509Data>
+    </KeyInfo>
+  </Signature>
+</RFCE>
