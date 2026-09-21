@@ -83,12 +83,17 @@
     <Library binaryName="Config" id="362164715" label="Config">
       <File filePath="config/Application.xcf"/>
     </Library>
-    <Library binaryName="copias" id="274374496" label="copias"/>
+    <Library binaryName="copias" id="274374496" label="copias">
+      <File filePath="src/lowapiserver_nace_1.4gl"/>
+    </Library>
     <Library binaryName="Database" id="455109296" label="Database">
       <File filePath="database/mydatabase.4db"/>
     </Library>
     <Library binaryName="Entities" dependencies="455109296" id="212784684" label="Entities">
       <File filePath="src/funcionesHelpers.4gl"/>
+      <File filePath="entities/insert_factura_from_xml.4gl"/>
+      <File filePath="entities/log_api_event.4gl"/>
+      <File filePath="src/sus_caracter.4gl"/>
     </Library>
     <Application binaryName="enviafile" id="585369534" label="enviafile">
       <File filePath="../PUNTOVENTAS/PUNTOVENTAS/tests/enviafile.4gl"/>

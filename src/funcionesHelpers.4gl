@@ -17,8 +17,10 @@ FUNCTION handle_info(req1 com.HttpServiceRequest)
   DEFINE token,auth STRING, ok BOOLEAN, rnc STRING, scope STRING
   DEFINE exp DATETIME YEAR TO SECOND
   LET token = getHeaderByName(req1, "Authorization")
-  {DISPLAY "token8 ",req1.getRequestHeaderName(8)
-  DISPLAY "token7 ",req1.getRequestHeaderName(7)
+  DISPLAY "TOKEN ",token
+  #DISPLAY "token8 ",req1.getRequestHeaderName(8)
+  DISPLAY "token9 ",req1.getRequestHeaderName(9)
+  {DISPLAY "token7 ",req1.getRequestHeaderName(7)
   DISPLAY "token6 ",req1.getRequestHeaderName(6)
   DISPLAY "token5 ",req1.getRequestHeaderName(5)
   DISPLAY "token4 ",req1.getRequestHeaderName(4)
@@ -39,6 +41,7 @@ FUNCTION handle_info(req1 com.HttpServiceRequest)
   IF NOT ok THEN
      RETURN 403, '{"error":{"code":"403","message":"Token invalido o expirado"}}'
   END IF
+  DISPLAY "en hadle info: ",rnc
   RETURN 200, docs_json(rnc)
 END FUNCTION
 
@@ -84,6 +87,8 @@ FUNCTION send_json_error(req1, status ,code , message )
   DEFINE body STRING,status INTEGER,code STRING, message STRING
   DEFINE req1 com.HttpServiceRequest
   LET body = '{ "error": { "code":"',code,'", "message":"',message,'" } }'
+  DISPLAY "DIO ERROR: ",body
+  LET status = code
   CALL send_json(req1,status, body)
 END FUNCTION
 
@@ -117,10 +122,15 @@ END FUNCTION
 FUNCTION send_json(req1,status, body )
   DEFINE req1 com.HttpServiceRequest,
          status INTEGER,body STRING
-  
+     
+  CALL req1.setResponseHeader("Access-Control-Allow-Origin", "*")
   CALL req1.SetResponseHeader("Content-Type","application/json; charset=utf-8")
   CALL req1.SetResponseHeader("Cache-Control","no-store")
-  CALL req1.sendTextResponse(status, "OK", body)
+  IF status = 200 THEN
+  CALL req1.sendTextResponse(200, "OK", body)
+  ELSE
+  CALL req1.sendTextResponse(status, body,body)
+  END IF
 END FUNCTION
 
 FUNCTION send_html(req1 com.HttpServiceRequest,body STRING)
@@ -271,7 +281,7 @@ END FUNCTION
 FUNCTION rfce_build_xml(
   tpoencf SMALLINT,
   encf STRING, tipoIngresos SMALLINT, tipoPago SMALLINT,
-  rncEmisor STRING, razonEmisor STRING,
+  rncEmisor STRING,IndentificadorEx STRING, razonEmisor STRING,
   fechaEmision STRING,
   rncComprador STRING, razonComprador STRING,
   -- Totales:
@@ -323,7 +333,11 @@ FUNCTION rfce_build_xml(
   CALL sb.append('\n    </Emisor>')
 
      CALL sb.append('\n    <Comprador>')
+     IF IndentificadorEx IS NULL THEN
      CALL sb.append('\n      <RNCComprador>');        CALL sb.append(rncComprador);   CALL sb.append('</RNCComprador>')
+     ELSE
+     CALL sb.append('\n      <IdentificadorExtranjero>');        CALL sb.append(IndentificadorEx);   CALL sb.append('</IdentificadorExtranjero>')
+     END IF
      CALL sb.append('\n      <RazonSocialComprador>'); CALL sb.append(razonComprador); CALL sb.append('</RazonSocialComprador>')
      CALL sb.append('\n    </Comprador>')
 
@@ -352,4 +366,15 @@ FUNCTION rfce_build_xml(
   CALL sb.append('\n</RFCE>')
 
   RETURN sb.toString()
+END FUNCTION
+FUNCTION buscaoperacion(ncf)
+  DEFINE ncf,tipooperacion STRING
+
+  IF ncf.trim() ='32' THEN
+     
+     LET tipooperacion = 'consumo'
+  ELSE
+     LET tipooperacion = 'normal'  
+  END IF
+  RETURN tipooperacion
 END FUNCTION

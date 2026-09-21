@@ -3,7 +3,6 @@
   <ExpandedNodes>
     <Node path="WEBSERVICESNACE.4pw" type="pm/main-project"/>
     <Node path="WEBSERVICESNACE.4pw/Project" type="pm/group"/>
-    <Node path="WEBSERVICESNACE.4pw/Project/copias" type="pm/library"/>
     <Node path="WEBSERVICESNACE.4pw/Project/Entities" type="pm/library"/>
     <Node path="WEBSERVICESNACE.4pw/Project/enviafile" type="pm/application"/>
     <Node path="WEBSERVICESNACE.4pw/Project/funcionesencf" type="pm/library"/>
@@ -12,16 +11,6 @@
     <Node path="WEBSERVICESNACE.4pw/Project/Test" type="pm/application"/>
     <Node path="WEBSERVICESNACE.4pw/Project/testxmlreader" type="pm/application"/>
   </ExpandedNodes>
-  <OpenDocuments>
-    <Document container="true" filePath="src/ecfrecibir.4gl" locator="140:44" module="mod-ce3">
-      <Data name="8" value="CP1252"/>
-    </Document>
-    <Document container="true" filePath="src/procesoEncf.4gl" locator="489:65" module="mod-ce3">
-      <Data name="8" value="CP1252"/>
-    </Document>
-    <Document container="true" filePath="funcionesncf/validae-ncf.4gl" locator="66:1" module="mod-ce3">
-      <Data name="8" value="CP1252"/>
-    </Document>
-  </OpenDocuments>
+  <OpenDocuments/>
   <CurrentDocument filePath="" module="mod-wp"/>
 </WorkspaceViewState>

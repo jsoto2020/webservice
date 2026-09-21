@@ -51,7 +51,8 @@ END RECORD
      END RECORD,
            data1,
          ruta_filesFirmado_FC STRING
-     
+    
+    
 FUNCTION procesoEncf(fileporfirmar,ambiente,tiporecepcion,xsucid,xbodega,xoperacion,krespuesta,tipoEncf)
      DEFINE fileporfirmar,rtoken,ambiente,tiporecepcion,krespuesta,fileporfirmar1 STRING,
             xhash VARCHAR(6),xfechafirmadigital VARCHAR(50),
@@ -118,9 +119,9 @@ FUNCTION procesoEncf(fileporfirmar,ambiente,tiporecepcion,xsucid,xbodega,xoperac
         ELSE
            LET respuesta = "NO PUDE CREAR SEMILLA"
             LET mensaje2.dgii=respuesta
-       LET data1 = util.JSON.stringify(mensaje2)
+            LET data1 = util.JSON.stringify(mensaje2)
   
-          RETURN '',data1,400
+          RETURN '',data1,400,respuesta
         END IF
         
         IF os.Path.exists(rutaSemilla||"/Signature.xml") THEN
@@ -131,7 +132,7 @@ FUNCTION procesoEncf(fileporfirmar,ambiente,tiporecepcion,xsucid,xbodega,xoperac
                LET mensaje2.dgii=respuesta
        LET data1 = util.JSON.stringify(mensaje2)
   
-          RETURN '',data1,400
+          RETURN '',data1,400,mensaje2.dgii
            END IF
           
         ELSE
@@ -139,7 +140,7 @@ FUNCTION procesoEncf(fileporfirmar,ambiente,tiporecepcion,xsucid,xbodega,xoperac
            
             LET mensaje2.dgii=respuesta
        LET data1 = util.JSON.stringify(mensaje2)
-          RETURN '',data1,400   
+          RETURN '',data1,400,respuesta   
         END IF
         
         IF respuesta IS NOT NULL THEN 
@@ -156,7 +157,7 @@ FUNCTION procesoEncf(fileporfirmar,ambiente,tiporecepcion,xsucid,xbodega,xoperac
             LET respuesta =  "NO TENEMOS RESPUESTA DE VALIDA SEMILLA"
             LET mensaje2.dgii=respuesta
             LET data1 = util.JSON.stringify(mensaje2)
-            RETURN '',data1,400 
+            RETURN '',data1,400,respuesta 
         END IF
    #   ELSE
    #   DISPLAY "en validar semilla"
@@ -165,8 +166,14 @@ FUNCTION procesoEncf(fileporfirmar,ambiente,tiporecepcion,xsucid,xbodega,xoperac
    #           RETURN ' ',respuesta,'400'   
    #        END IF  
    #   END IF
-      
+      IF xoperacion = 'anular' THEN
+   CALL firmadocumento(fileporfirmar, 'AN') RETURNING fileporfirmar1
+   LET filexml = ruta_firmados CLIPPED, os.Path.baseName(fileporfirmar)
+   CALL enviaAnulacion(token, filexml) RETURNING codigo, respuesta
+   RETURN '', respuesta, codigo, filexml
+END IF
 # CUANDO EL PROCESO NO ES FIRMAR EL DOCUMENTO
+DISPLAY "xoperacion: ",xoperacion
  IF xoperacion <> 'consultatrackid' AND xoperacion <> 'consultastatus'  THEN 
   LET filexml = fileporfirmar
   CALL firmadocumento(fileporfirmar,tipoEncf) RETURNING fileporfirmar1
@@ -605,17 +612,21 @@ FUNCTION consultaResultado(ctoken,data)
    DEFINE dtrackid RECORD
      trackId,error,mensaje STRING
    END RECORD
-
+   
 DISPLAY "en consulta trackid:",data
    TRY
       CALL util.JSON.parse(data,dtrackid)
       
    CATCH
+      TRY
        CALL util.JSON.parse(data,dgiimensaje)
-       DISPLAY "en consulta la dgiimensaje: ",dgiimensaje.estado
+       CATCH
+       CALL util.JSON.parse(data,dtrackid)
+       DISPLAY "en consulta la dgiimensaje: ",dtrackid.*
        IF dgiimensaje.estado IS NOT NULL THEN
           RETURN 200,data 
        END IF
+       END TRY
    END TRY
     
     LET url_consulta = url_consulta CLIPPED,"?TrackId=",dtrackid.trackid CLIPPED
@@ -785,15 +796,15 @@ FUNCTION buscatoken()
     CALL http_req.setHeader("accept","application/xml")
  #   CALL http_req.setConnectionTimeOut(10)
 
- #   TRY
+    TRY
        CALL http_req.doRequest()
        LET http_resp= http_req.getResponse()
        LET respuesta = http_resp.getTextResponse()
        
- #   CATCH
- #      LET respuesta = 'No pude conseguir el token'
- #      RETURN 400,respuesta
- #   END TRY
+    CATCH
+       LET respuesta = 'No pude conseguir el token'
+       RETURN 400,respuesta
+    END TRY
     
   #DISPLAY "cod token ",http_resp.getTextResponse()," ",http_resp.getStatusCode()
       # IF http_resp.getStatusCode() != 200 THEN
@@ -856,7 +867,7 @@ FUNCTION urls(xambiente,ptipoRecepcion)
         
      ELSE
         IF ptipoRecepcion = 'consumo' THEN
-           LET url_recepcion         ="https://fc.dgii.gov.do/TesteCF/RecepcionFC/api/Recepcion/ecf"
+           LET url_recepcion         ="https://ecf.dgii.gov.do/TesteCF/Recepcion/api/FacturasElectronicas"
         END IF
      END IF
 
@@ -1150,4 +1161,227 @@ FUNCTION parse_dgii_response(raw STRING)
         END TRY
      END TRY
   END TRY
+END FUNCTION
+################################################################################
+# anularEncf.4gl  -  NACE Servicios Multiples
+# ------------------------------------------------------------------------------
+# Endpoint de ANULACION DE RANGOS de e-NCF (formato ANECF v1.0 DGII).
+#
+# El cliente (FacilSys Salud u otro) construye el XML ANECF ya estructurado y lo
+# POSTea a  /fe/v1/anular . NACE valida minimo, guarda el original, lo FIRMA con
+# la MISMA rutina certificada (firmadocumento) y lo TRANSMITE a la DGII
+# (url_anulacion / anularRango). La respuesta de la DGII se devuelve al cliente
+# y se persiste para auditoria.
+#
+# NO se reimplementa firma ni token: se reutiliza procesoEncf() con la operacion
+# 'anular', que comparte todo el flujo de autenticacion y firma con el e-CF y
+# solo bifurca el POST final hacia url_anulacion.
+#
+# A diferencia del e-CF, el ANECF NO lleva un solo eNCF ni requiere QR/hash:
+# anula RANGOS. La respuesta de la DGII trae codigo/estado/mensajes/trackId.
+################################################################################
+
+
+#===============================================================================
+# enviaAnulacion()
+# Clon de enviafiles() pero apuntando a url_anulacion (anularRango). Mismo POST
+# multipart form-data + Bearer token. Parseo de respuesta mas liviano: la
+# anulacion de rangos no devuelve encf ni qr, solo codigo/estado/mensajes.
+#
+# Nota: url_anulacion es una variable de modulo definida en procesoEncf.4gl y
+# poblada por urls(). Este .4gl debe compilarse junto a procesoEncf.4gl para
+# compartir esa definicion (o expon url_anulacion via un getter si prefieres
+# mantener los modulos totalmente separados).
+#===============================================================================
+FUNCTION enviaAnulacion(btoken, archivo)
+    DEFINE btoken, archivo, contenido, body STRING,
+           http_req  com.HttpRequest,
+           http_resp com.HttpResponse
+    DEFINE err RECORD
+               codigo, estado, mensaje STRING
+           END RECORD
+
+    CALL STARTLOG("anular.txt")
+
+    IF NOT os.Path.exists(archivo) THEN
+        LET err.codigo  = "401"
+        LET err.estado  = "ERROR"
+        LET err.mensaje = "NO ENCONTRE EL FILE ANECF A ENVIAR"
+        RETURN 401, util.JSON.stringify(err)
+    END IF
+
+    LET btoken = " Bearer ", btoken
+
+    LET http_req = com.HttpRequest.Create(url_anulacion)
+    CALL http_req.setMethod("POST")
+    CALL http_req.setCharset("UTF-8")
+    CALL http_req.setHeader("accept", "application/json")
+    CALL http_req.setHeader("Authorization", btoken)
+    CALL http_req.setConnectionTimeOut(15)
+    CALL http_req.setMultipartType("form-data", NULL, NULL)
+
+    LET contenido = "form-data; name=\"xml\"; filename=", os.Path.baseName(archivo)
+    CALL http_req.setHeader("Content-Disposition", contenido CLIPPED)
+
+    DISPLAY "ANECF a enviar: ", archivo, " url ", url_anulacion
+    CALL http_req.doFileRequest(archivo)
+
+    TRY
+        LET http_resp = http_req.getResponse()
+        LET body      = http_resp.getTextResponse()
+        DISPLAY "respuesta anularRango: ", body
+        # Pasar el JSON nativo de la DGII TAL CUAL (no doble-codificar), mismo
+        # criterio que recepcion(). La forma varia entre aceptado y rechazado
+        # (rechazo XSD: {rnc,codigo,nombre,mensajes[]}), asi que no la encasillo
+        # en un RECORD: el cliente (FacilSys Salud) interpreta codigo/mensajes.
+        RETURN http_resp.getStatusCode(), body
+    CATCH
+        LET err.codigo  = "502"
+        LET err.estado  = "SIN RESPUESTA"
+        LET err.mensaje = "LA DGII NO RESPONDIO"
+        RETURN 502, util.JSON.stringify(err)
+    END TRY
+END FUNCTION
+
+
+#===============================================================================
+# getAnecfEmisor()
+# Extrae RncEmisor y CantidadeNCFAnulados (total del encabezado) del ANECF,
+# para resolver ambiente (buscaAmbiente) y validar titularidad.
+#
+# Usa el MISMO idioma SAX que getdatos()/gettoken()/gethash(): recorre eventos
+# con om.XmlReader y en "Characters" toma r.getCharacters() segun r.getTagName().
+# (getChildNodeValue no existe en xml.DomNode; por eso el error del IDE.)
+#
+# Tags case-sensitive del formato ANECF: <RncEmisor>, <CantidadeNCFAnulados>.
+# CantidadeNCFAnulados aparece varias veces (encabezado + por linea); tomamos
+# la PRIMERA, que es el total del encabezado.
+#===============================================================================
+FUNCTION getAnecfEmisor(pfile)
+    DEFINE pfile, rnc, cantidad, e STRING,
+           r om.XmlReader,
+           gotCantidad BOOLEAN
+
+    LET gotCantidad = FALSE
+    TRY
+        LET r = om.XmlReader.createFileReader(pfile)
+    CATCH
+        RETURN NULL, NULL
+    END TRY
+
+    LET e = r.read()
+    WHILE e IS NOT NULL
+        CASE e
+            WHEN "Characters"
+                IF r.getTagName() = "RncEmisor" THEN
+                    LET rnc = r.getCharacters()
+                    EXIT CASE
+                END IF
+                IF r.getTagName() = "CantidadeNCFAnulados" AND NOT gotCantidad THEN
+                    LET cantidad    = r.getCharacters()
+                    LET gotCantidad = TRUE
+                    EXIT CASE
+                END IF
+        END CASE
+        LET e = r.read()
+    END WHILE
+
+    RETURN rnc, cantidad
+END FUNCTION
+
+
+#===============================================================================
+# anular()
+# Handler REST. Espejo de recepcion() pero para ANECF:
+#   1) Lee el XML ANECF del request (multipart, como recepcion).
+#   2) Extrae RncEmisor -> resuelve ambiente y valida contra DATA_RNC.
+#   3) Guarda el original.
+#   4) Llama procesoEncf con operacion 'anular' (firma + envio a url_anulacion).
+#   5) Persiste la respuesta para auditoria y la devuelve.
+#
+# OJO: el ANECF NO se le inyecta FechaHoraFirma (eso es del e-CF). Su encabezado
+# ya trae FechaHoraAnulacioneNCF puesto por el cliente. No llamar
+# add_fecha_hora_firma_str aqui.
+#===============================================================================
+FUNCTION anular(req, url)
+    DEFINE req  com.HttpServiceRequest,
+           url, cmd, tmpfile, filexml, rnc_e, rnc_comp,
+           cantidad, ambiente, tiporecepcion, xoperacion,
+           krespuesta, xhash, fileFirmado, mensaje4, data1, sello STRING,
+           docu  xml.DomDocument,
+           fsello DATETIME YEAR TO SECOND,
+           rcode, xsucid, xbodega INT
+
+    CALL STARTLOG("anular.txt")
+
+    LET rnc_comp = fgl_getenv("DATA_RNC")
+    LET tmpfile  = fgl_getenv("RUTA_XML_TMP")
+    # Reutilizamos la carpeta de originales del e-CF; si prefieres separar
+    # la evidencia de anulaciones, define RUTA_XML_ANULACIONES y usala aqui.
+    LET filexml  = fgl_getenv("RUTA_XML_ORIGINALES")
+
+    # 1) Leer el ANECF del request
+    LET docu = xml.DomDocument.Create()
+    CALL docu.setFeature("whitespace-in-element-content", FALSE)
+    LET cmd = req.readFileRequest()
+    TRY
+        CALL docu.load(cmd)
+    CATCH
+        LET mensaje4 = '{ "error": { "code":"invalid_xml", "message":"El ANECF no es un XML valido" } }'
+        RETURN 400, mensaje4
+    END TRY
+
+    # sello unico del lote de anulacion (no hay un eNCF unico que anule)
+    LET fsello = CURRENT
+    LET sello  = util.Datetime.format(fsello, "%Y%m%d%H%M%S")
+    LET tmpfile = tmpfile CLIPPED, "/", os.Path.baseName(cmd), ".xml"
+    CALL docu.save(tmpfile)
+
+    # 2) RncEmisor -> ambiente + validacion de titularidad
+    CALL getAnecfEmisor(tmpfile) RETURNING rnc_e, cantidad
+    IF rnc_e IS NULL OR rnc_e = "" THEN
+        LET mensaje4 = '{ "error": { "code":"missing_rnc", "message":"El ANECF no contiene RncEmisor" } }'
+        RETURN 400, mensaje4
+    END IF
+    IF rnc_e <> rnc_comp THEN
+        LET mensaje4 = '{ "error": { "code":"invalid_client", "message":"Cliente invalido, no se puede firmar el ANECF" } }'
+        RETURN 401, mensaje4
+    END IF
+
+    LET ambiente = NULL
+    CALL buscaAmbiente(rnc_e) RETURNING ambiente
+    IF ambiente IS NULL THEN
+        LET mensaje4 = '{ "error": { "code":"invalid_ambiente", "message":"Ambiente no configurado para el RNC" } }'
+        RETURN 423, mensaje4
+    END IF
+
+    # 3) Guardar original con nombre de lote: RNC + ANECF + sello
+    LET filexml = filexml CLIPPED, "/", rnc_e CLIPPED, "ANECF", sello CLIPPED, ".xml"
+    CALL docu.save(filexml)
+
+    # 4) Firmar + transmitir via procesoEncf con operacion 'anular'
+    #    tipoEncf = 'AN' (cualquier valor != '32') para que firmadocumento use
+    #    la carpeta de firmados normal, no la de FC.
+    LET xoperacion    = 'anular'
+    LET tiporecepcion = 'anular'
+    LET krespuesta    = 'NO TIENE RESPUESTA'
+    LET xsucid = 1
+    LET xbodega = 1
+
+    TRY
+        CALL procesoEncf(filexml, ambiente, tiporecepcion,
+                         xsucid, xbodega, xoperacion, krespuesta, 'AN')
+            RETURNING xhash, krespuesta, rcode, fileFirmado
+    CATCH
+        LET mensaje4 = '{ "error": { "code":"sign_send_error", "message":"Fallo firma o transmision del ANECF" } }'
+        RETURN 500, mensaje4
+    END TRY
+
+    LET data1 = krespuesta
+
+    # 5) Auditoria. Reutiliza tu tabla de bitacora de e-CF o crea una de
+    #    anulaciones (RncEmisor, cantidad, trackId, estado, fecha, xmlFirmado).
+    #    CALL persist_anulacion(rnc_e, cantidad, sello, fileFirmado, data1)  # <-- INTEGRAR
+
+    RETURN rcode, data1
 END FUNCTION

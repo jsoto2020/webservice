@@ -16,13 +16,13 @@ FUNCTION rnc(xrnc)
      rnc        VARCHAR(11),
      tipo_documento SMALLINT
    END RECORD
-  
+DISPLAY "data: ",xrnc  
    CALL util.JSON.parse(xrnc,data)
 DISPLAY "user",xrnc
 #WHENEVER ERROR CONTINUE
 DISPLAY "user1",data.usuario
 
-   CONNECT TO "sistemas" USER data.usuario USING data.clave
+   CONNECT TO "api" USER data.usuario USING data.clave
         IF STATUS < 0 THEN
          LET prnc.cod_msg=STATUS
          LET prnc.mensaje_out=  'ERROR EN USUARIO CONECTANDOSE A LA BASE DE DATOS'
